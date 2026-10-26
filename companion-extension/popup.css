@@ -1,0 +1,92 @@
+body {
+  width: 300px;
+  margin: 0;
+  padding: 12px;
+  font: 13px/1.5 system-ui, sans-serif;
+  background: #1e1e1e;
+  color: #ccc;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #666;
+  display: inline-block;
+}
+.dot.connected {
+  background: #2ea043;
+  box-shadow: 0 0 6px #2ea043;
+}
+.dot.connecting,
+.dot.not-paired {
+  background: #d29922;
+}
+.dot.rejected,
+.dot.disconnected {
+  background: #f85149;
+}
+.dot.killed {
+  background: #f85149;
+}
+.state {
+  font-weight: 600;
+}
+.detail {
+  color: #888;
+  font-size: 12px;
+  min-height: 16px;
+  margin-bottom: 10px;
+  word-break: break-word;
+}
+.section {
+  margin: 10px 0;
+}
+.row label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+button {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #2d2d2d;
+  color: #eee;
+  cursor: pointer;
+  margin: 4px 0;
+}
+button:hover {
+  background: #3a3a3a;
+}
+button.danger {
+  border-color: #a33;
+  color: #ff9b9b;
+}
+button.primary {
+  border-color: #2ea043;
+  color: #9be9a8;
+}
+.hidden {
+  display: none;
+}
+.hint {
+  color: #777;
+  font-size: 11px;
+  margin-top: 4px;
+}
+footer {
+  margin-top: 12px;
+  border-top: 1px solid #333;
+  padding-top: 8px;
+}
+footer a {
+  color: #58a6ff;
+  text-decoration: none;
+}

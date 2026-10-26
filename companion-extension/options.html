@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>AI Browser Companion — Settings</title>
+  <style>
+    body {
+      font: 14px/1.6 system-ui, sans-serif;
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 16px;
+      background: #1b1b1b;
+      color: #ddd;
+    }
+    h1 { font-size: 20px; }
+    h2 { font-size: 15px; margin-top: 28px; border-bottom: 1px solid #333; padding-bottom: 4px; }
+    label { display: block; margin: 10px 0 4px; font-weight: 600; }
+    input[type="text"], input[type="password"] {
+      width: 100%; box-sizing: border-box; padding: 8px; border-radius: 6px;
+      border: 1px solid #444; background: #252525; color: #eee; font-family: monospace;
+    }
+    button {
+      padding: 8px 14px; border-radius: 6px; border: 1px solid #444;
+      background: #2d2d2d; color: #eee; cursor: pointer; margin: 8px 8px 0 0;
+    }
+    button.primary { border-color: #2ea043; color: #9be9a8; }
+    .status { margin-top: 10px; padding: 8px 10px; border-radius: 6px; background: #252525; }
+    .ok { color: #9be9a8; }
+    .bad { color: #ff9b9b; }
+    ol { padding-left: 20px; }
+    .hint { color: #888; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>AI Browser Companion — Settings</h1>
+  <p>This extension lets the AI Browser Control extension in VS Code operate this browser.
+     The bridge runs on <code>127.0.0.1</code> only and requires the pairing token below.</p>
+
+  <h2>1. Pairing</h2>
+  <label for="token">Pairing token (shown once in the VS Code extension's setup guide)</label>
+  <input type="password" id="token" placeholder="paste the token from VS Code" />
+  <label for="port">Bridge port</label>
+  <input type="text" id="port" placeholder="8765" />
+  <button id="save" class="primary">Save & connect</button>
+  <button id="test">Test connection</button>
+  <div id="status" class="status">…</div>
+
+  <h2>2. Site access</h2>
+  <button id="grantAll">Allow access to all sites</button>
+  <span id="grantState" class="hint"></span>
+  <p class="hint">Required for screenshots, injected scripts and debugger input on most pages.
+     Without it the AI can only see tabs, not act on them.</p>
+
+  <h2>3. Streaming</h2>
+  <label for="fps">Screenshot stream (frames per second, 0 = off)</label>
+  <input type="text" id="fps" placeholder="2" />
+
+  <h2>What the AI can do while connected</h2>
+  <ol>
+    <li>Read page text and interactive-element outlines</li>
+    <li>Click, type and scroll (real or debugger-injected input)</li>
+    <li>Navigate, open/switch/close tabs, go back/forward</li>
+    <li>Take screenshots and stream a live view to VS Code</li>
+    <li>Collect console logs and network requests (attaches the Chrome debugger — Chrome shows an info bar)</li>
+  </ol>
+  <p class="hint">The toolbar popup has a kill switch that instantly disconnects the AI.
+     Chrome itself always shows when an extension is debugging the browser.</p>
+
+  <script src="options.js"></script>
+</body>
+</html>

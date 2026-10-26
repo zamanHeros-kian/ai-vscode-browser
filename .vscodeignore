@@ -1,0 +1,15 @@
+.vscode/**
+src/**
+node_modules/**
+!node_modules/playwright-core/**
+dist/test/**
+esbuild.mjs
+tsconfig.json
+**/*.map
+docs/**
+scripts/**
+.kilocode/**
+.gitignore
+npm-debug.log
+.crx-smoke/**
+.pw-probe*

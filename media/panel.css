@@ -1,0 +1,203 @@
+body {
+  padding: 8px;
+  font: 13px/1.45 var(--vscode-font-family);
+  color: var(--vscode-foreground);
+}
+.statusrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #888;
+  flex: none;
+}
+.badge {
+  margin-left: auto;
+  font-size: 10px;
+  letter-spacing: 1px;
+  border: 1px solid var(--vscode-contrastBorder, #555);
+  border-radius: 4px;
+  padding: 1px 6px;
+  opacity: 0.8;
+}
+.detail {
+  min-height: 16px;
+  font-size: 12px;
+  opacity: 0.85;
+  margin: 4px 0 8px;
+  word-break: break-word;
+}
+.framebox {
+  position: relative;
+  background: var(--vscode-editor-background);
+  border: 1px solid var(--vscode-panel-border, #333);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: crosshair;
+}
+.framebox:focus {
+  outline: 1px solid var(--vscode-focusBorder);
+}
+#frame {
+  width: 100%;
+  display: block;
+  min-height: 40px;
+  background: #111;
+}
+.frameEmpty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  opacity: 0.6;
+  padding: 12px;
+  text-align: center;
+}
+.pagemeta {
+  font-size: 11px;
+  opacity: 0.7;
+  margin: 4px 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hintline {
+  font-size: 11px;
+  opacity: 0.7;
+  margin: 0 0 6px;
+}
+.hidden {
+  display: none;
+}
+.runrow {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+#task {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid var(--vscode-input-border, #444);
+  border-radius: 4px;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+}
+.controls {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+button {
+  flex: 1;
+  padding: 6px 4px;
+  border: 1px solid var(--vscode-button-border, #555);
+  border-radius: 4px;
+  background: var(--vscode-button-secondaryBackground, #3a3d41);
+  color: var(--vscode-button-secondaryForeground, #fff);
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: var(--vscode-button-background, #0e639c);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.warn {
+  border-color: var(--vscode-charts-yellow, #e5c07b);
+}
+button.danger {
+  border-color: var(--vscode-charts-red, #f44747);
+  color: var(--vscode-charts-red, #f44747);
+}
+button#run {
+  flex: none;
+  width: 40px;
+  background: var(--vscode-button-background, #0e639c);
+  color: var(--vscode-button-foreground, #fff);
+}
+.loghead {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+.log {
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--vscode-panel-border, #333);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11px;
+}
+.logrow {
+  padding: 2px 0;
+  border-bottom: 1px dashed var(--vscode-panel-border, #222);
+  word-break: break-word;
+}
+.logrow.tool {
+  color: var(--vscode-charts-green, #4ec9b0);
+}
+.logrow.info {
+  color: var(--vscode-foreground);
+}
+.logrow.warn {
+  color: var(--vscode-charts-yellow, #e5c07b);
+}
+.logrow.error {
+  color: var(--vscode-charts-red, #f44747);
+}
+.logdetail {
+  opacity: 0.75;
+  padding-left: 12px;
+}
+
+.addressrow {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.addressrow #address {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid var(--vscode-input-border, #444);
+  border-radius: 4px;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+}
+.addressrow button {
+  flex: none;
+  width: 34px;
+}
+.browserrow {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.browserrow button {
+  flex: none;
+  min-width: 40px;
+  padding: 5px 8px;
+}
+.browserrow #openBrowser {
+  flex: 1;
+  background: var(--vscode-button-background, #0e639c);
+  color: var(--vscode-button-foreground, #fff);
+}
+.hintline {
+  font-size: 11px;
+  opacity: 0.7;
+  margin: 4px 0;
+}
+.hidden {
+  display: none;
+}

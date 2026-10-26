@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "AI Browser Control Companion",
+  "version": "0.2.1",
+  "description": "Lets the AI Browser Control extension in VS Code drive this real Chrome profile: your extensions, cookies and logins. Shows an always-visible connection status and its own kill switch.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["tabs", "scripting", "activeTab", "debugger", "storage", "downloads", "webNavigation", "alarms"],
+  "optional_host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Browser Control Companion",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_page": "options.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

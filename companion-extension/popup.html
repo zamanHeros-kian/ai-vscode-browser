@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <span id="dot" class="dot"></span>
+    <strong>AI Browser Companion</strong>
+  </header>
+
+  <div id="state" class="state">checking…</div>
+  <div id="detail" class="detail"></div>
+
+  <div class="section">
+    <button id="kill" class="danger">⛔ Disconnect AI (kill switch)</button>
+    <button id="unkill" class="primary hidden">✅ Reconnect AI</button>
+  </div>
+
+  <div class="section">
+    <button id="grantAll">🌐 Allow access to all sites</button>
+    <div class="hint">Needed for screenshots, clicks and typing on most sites. Chrome will show a confirmation.</div>
+  </div>
+
+  <div class="section row">
+    <label><input type="checkbox" id="streaming" /> Live screenshot stream</label>
+  </div>
+
+  <footer>
+    <a href="options.html" target="_blank">Settings & pairing</a>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

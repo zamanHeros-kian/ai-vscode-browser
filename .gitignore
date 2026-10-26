@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.vsix
+ai-browser-control-companion.zip
+.vscode-test/
+.kilocode/
+.vscode/mcp.json

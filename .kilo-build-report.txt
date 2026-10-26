@@ -1,0 +1,63 @@
+﻿AI BROWSER CONTROL — BUILD REPORT
+Date: 2026-09-27
+Directory: G:\vs extension
+
+============================================================
+JOB 1 — CHANGELOG.md update
+============================================================
+Action: Appended a new "## 0.1.1 — 2026-09-27" section (Fixed / Added /
+Changed, 16 bullet lines total) at the top of G:\vs extension\CHANGELOG.md,
+immediately after line 1 "# Changelog", keeping the existing 0.1.0 section
+below it.
+
+Complication found + fixed: the original file was UTF-8 without BOM. A first
+pass using Get-Content/Set-Content round-tripped the text through the system
+ANSI codepage, which replaced '→' and '⚙' with '?' and mojibake-corrupted the
+original 0.1.0 em-dash ('—' became 'â€"'). The full file was then rewritten
+with [System.IO.File]::WriteAllText(... UTF8 no BOM), restoring all special
+characters.
+
+Verification:
+  Length: 3120 bytes
+  First 3 bytes (BOM check): 35,32,67  ('# C' → no BOM)
+  Contains arrow (U+2192): True
+  Contains gear (U+2699):  True
+  Contains em-dash (U+2014): True
+  Contains mojibake 'â€': False
+  Has double backtick: False
+  Line count: 34
+
+============================================================
+JOB 2 — Repackage
+============================================================
+1) npm test
+   Result: tests 36, suites 9, pass 36, fail 0, cancelled 0, skipped 0,
+   todo 0, duration_ms 10795.1284  (matches expectation)
+
+2) Delete old ai-browser-control-0.1.0.vsix
+   Result: "No old vsix present" (nothing to delete)
+
+3) npm run package
+   Result: DONE — Packaged: G:\vs extension\ai-browser-control-0.1.0.vsix
+   (22 files, 1.92 MB). Bundles include dist/extension.js [3.7 MB],
+   dist/drivers/sandboxDriver.js [3.6 MB], dist/mcp/mcpServer.js [71.15 KB],
+   companion-extension/*, media/panel.js/css, icon.svg.
+
+4) Verification
+   (Get-Item .\ai-browser-control-0.1.0.vsix).LastWriteTime
+     = 09/27/2026 16:25:56   (current; check run at 16:26:41, 45 s later)
+
+   tar -tf .\ai-browser-control-0.1.0.vsix — required entries ALL PRESENT:
+     extension/dist/extension.js                     ✓
+     extension/dist/mcp/mcpServer.js                 ✓
+     extension/dist/drivers/sandboxDriver.js         ✓
+     extension/companion-extension/manifest.json     ✓
+     extension/media/panel.js                        ✓
+   (plus extension.vsixmanifest, [Content_Types].xml, readme.md,
+    package.json, LICENSE.txt, changelog.md, media/panel.css, media/icon.svg,
+    full companion-extension/* file set, background.js, and
+    extension/.kilocode/mcp.json — 22 files total)
+
+============================================================
+OUTCOME: BOTH JOBS COMPLETED SUCCESSFULLY
+============================================================

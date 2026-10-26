@@ -1,0 +1,351 @@
+{
+  "name": "ai-browser-control",
+  "displayName": "AI Browser Control",
+  "description": "Let an AI assistant see and operate a real web browser from VS Code — including your own installed Chrome extensions (Attach Mode) or an isolated Playwright profile (Sandbox Mode).",
+  "version": "0.2.6",
+  "publisher": "your-publisher",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://example.com/ai-browser-control"
+  },
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Other"
+  ],
+  "keywords": [
+    "browser",
+    "automation",
+    "ai",
+    "chrome",
+    "playwright",
+    "mcp"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "dependencies": {
+    "playwright-core": "^1.47.0"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ai-browser-control",
+          "title": "AI Browser",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "ai-browser-control": [
+        {
+          "type": "webview",
+          "id": "aiBrowserControl.webview",
+          "name": "Browser Control"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "aiBrowserControl.connect",
+        "title": "AI Browser: Connect Bridge",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.disconnect",
+        "title": "AI Browser: Disconnect Bridge",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.pause",
+        "title": "AI Browser: Pause AI",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.resume",
+        "title": "AI Browser: Resume AI",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.takeControl",
+        "title": "AI Browser: Take Control",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.stop",
+        "title": "AI Browser: Stop AI",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.runTask",
+        "title": "AI Browser: Run Task…",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.newSandboxProfile",
+        "title": "AI Browser: New Sandbox Profile",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.openBrowser",
+        "title": "AI Browser: Open Browser",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.downloadSandboxChromium",
+        "title": "AI Browser: Download Sandbox Chromium (no Chrome/Edge needed)",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.installWebStoreExtension",
+        "title": "AI Browser: Install Chrome Extension from Web Store…",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.setupChatMcp",
+        "title": "AI Browser: Set up MCP for Kilo Code / AI Chat…",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.resetPairingToken",
+        "title": "AI Browser: Reset Pairing Token",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.setApiKey",
+        "title": "AI Browser: Set LLM API Key…",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.showOnboarding",
+        "title": "AI Browser: Show Setup Guide",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.installMcpConfig",
+        "title": "AI Browser: Install .vscode/mcp.json for this Workspace",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.openAuditLog",
+        "title": "AI Browser: Open Audit Log",
+        "category": "AI Browser Control"
+      },
+      {
+        "command": "aiBrowserControl.openCompanionFolder",
+        "title": "AI Browser: Open Companion Extension Folder",
+        "category": "AI Browser Control"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "aiBrowserControl.connect",
+          "when": "view == aiBrowserControl.webview",
+          "group": "navigation@1"
+        },
+        {
+          "command": "aiBrowserControl.pause",
+          "when": "view == aiBrowserControl.webview",
+          "group": "navigation@2"
+        },
+        {
+          "command": "aiBrowserControl.openAuditLog",
+          "when": "view == aiBrowserControl.webview",
+          "group": "navigation@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Browser Control",
+      "properties": {
+        "aiBrowserControl.mode": {
+          "type": "string",
+          "enum": [
+            "sandbox",
+            "attach"
+          ],
+          "enumDescriptions": [
+            "Standalone browser launched by VS Code (default). Real Chromium with Chrome extension support — used by you and the AI.",
+            "Drive your everyday Chrome via the companion extension (load it once in chrome://extensions)."
+          ],
+          "default": "sandbox",
+          "description": "Browser mode: sandbox = a real standalone Chromium launched by VS Code with its own persistent profile (you and the AI share it); attach = your already-running Chrome via the companion extension."
+        },
+        "aiBrowserControl.bridgePort": {
+          "type": "number",
+          "default": 8765,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "Port for the localhost-only bridge WebSocket server (always bound to 127.0.0.1)."
+        },
+        "aiBrowserControl.bridge.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start the bridge server automatically when VS Code starts."
+        },
+        "aiBrowserControl.domains.allowed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Domain allow list (e.g. \"example.com\", \"*.example.com\"). Entries here also override the default sensitive-domain block list."
+        },
+        "aiBrowserControl.domains.blocked": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Additional blocked domains on top of the built-in banking/payment/government defaults."
+        },
+        "aiBrowserControl.domains.alwaysAllowSensitive": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Domains where you chose \"always allow\" when the AI wanted to act on a password/payment field. Managed by the UI, editable here."
+        },
+        "aiBrowserControl.llm.provider": {
+          "type": "string",
+          "enum": [
+            "vscode",
+            "anthropic",
+            "openai",
+            "openai-compatible",
+            "ollama"
+          ],
+          "default": "vscode",
+          "description": "LLM provider for the built-in task loop. \"vscode\" uses VS Code's built-in language models (e.g. Copilot) with no API key; \"ollama\" is local and free; anthropic/openai/openai-compatible use the API key from \"AI Browser: Set LLM API Key…\"."
+        },
+        "aiBrowserControl.llm.model": {
+          "type": "string",
+          "default": "claude-sonnet-4-5",
+          "description": "Model name passed to the provider (e.g. claude-sonnet-4-5, gpt-4o, llama3.1)."
+        },
+        "aiBrowserControl.llm.baseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Override API base URL (useful for openai-compatible gateways; ollama defaults to http://127.0.0.1:11434)."
+        },
+        "aiBrowserControl.llm.maxSteps": {
+          "type": "number",
+          "default": 25,
+          "minimum": 1,
+          "maximum": 200,
+          "description": "Maximum model turns (tool-call rounds) per task before the loop stops."
+        },
+        "aiBrowserControl.sandbox.extensionPaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Sandbox mode: absolute paths to unpacked extension folders to load via --load-extension."
+        },
+        "aiBrowserControl.sandbox.chromeChannel": {
+          "type": "string",
+          "enum": [
+            "chrome",
+            "chrome-beta",
+            "msedge",
+            "chromium"
+          ],
+          "default": "chrome",
+          "description": "Which installed browser Playwright should launch in Sandbox Mode."
+        },
+        "aiBrowserControl.sandbox.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Explicit browser executable path; overrides the channel setting."
+        },
+        "aiBrowserControl.sandbox.extraArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra Chromium launch args for Sandbox Mode, e.g. --window-position=0,0, --window-size=900,1000."
+        },
+        "aiBrowserControl.sandbox.debugPort": {
+          "type": "number",
+          "default": 9223,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "Localhost-only debugging port for the sandbox browser. AI chat clients (MCP) attach to the SAME running browser through it instead of launching a second one."
+        },
+        "aiBrowserControl.streaming.fps": {
+          "type": "number",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Live screenshot frames per second shown in the panel (0 disables streaming)."
+        },
+        "aiBrowserControl.streaming.jpegQuality": {
+          "type": "number",
+          "default": 60,
+          "minimum": 10,
+          "maximum": 100,
+          "description": "JPEG quality for streamed frames and screenshots."
+        },
+        "aiBrowserControl.safety.guardrails": {
+          "type": "string",
+          "enum": [
+            "off",
+            "standard"
+          ],
+          "enumDescriptions": [
+            "Frictionless (default): no domain blocks, no rate limit, no confirmation prompts, execute_js enabled. The AI acts on any site without asking. The audit log and the kill switches still work.",
+            "Protective: banking/payment/government domains blocked, password/payment fields and high-stakes clicks ask first, 30 actions/min rate limit, execute_js off."
+          ],
+          "default": "off",
+          "description": "AI guardrails mode. 'off' gives the AI unrestricted control of the browser (your machine, your choice); 'standard' restores the safety prompts and limits."
+        },
+        "aiBrowserControl.safety.rateLimitPerMinute": {
+          "type": "number",
+          "default": 30,
+          "minimum": 1,
+          "maximum": 600,
+          "description": "Maximum AI browser actions per rolling minute; exceeding it pauses the AI (runaway-loop guard). Only applies when safety.guardrails is \"standard\"."
+        },
+        "aiBrowserControl.safety.allowExecuteJs": {
+          "type": "boolean",
+          "default": false,
+          "description": "HIGH RISK: enable the execute_js tool. Off by default."
+        },
+        "aiBrowserControl.audit.retentionDays": {
+          "type": "number",
+          "default": 30,
+          "minimum": 1,
+          "description": "Days to keep on-disk audit logs before cleanup."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile -- --production",
+    "compile": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && node --test \"dist/test/*.test.js\"",
+    "package": "vsce package --allow-missing-repository --baseContentUrl https://example.com/ai-browser-control --baseImagesUrl https://example.com/ai-browser-control",
+    "lint": "echo \"(optional) add eslint\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.95.0",
+    "@types/ws": "^8.5.10",
+    "@vscode/vsce": "^3.1.0",
+    "esbuild": "^0.23.0",
+    "typescript": "^5.5.4",
+    "ws": "^8.18.0"
+  }
+}
